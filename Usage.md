@@ -1,4 +1,3 @@
-# Usage
 The number following event varies, check which device you would like to use with: <br>
  `sudo evtest`
 ```
