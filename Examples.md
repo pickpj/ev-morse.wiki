@@ -1,0 +1,95 @@
+My audio control setup:
+```
+    switch (keyc) {
+        case 164:
+            system("playerctl --player=spotify,youtube-music,cmus,%%any play-pause");
+            memset(pattern, 0, sizeof(pattern));
+            break;
+        case 163:
+            system("playerctl --player=spotify,youtube-music,cmus,%%any position 5+");
+            memset(pattern, 0, sizeof(pattern));
+            break;
+        case 165:
+            system("playerctl --player=spotify,youtube-music,cmus,%%any position 5-");
+            memset(pattern, 0, sizeof(pattern));
+            break;
+    }
+// . ^^ run_hold ^^
+// .   
+// . vv run_pattern vv
+        
+        switch (keyc) {
+                case 164:
+            system("playerctl --player=spotify,youtube-music,cmus,%%any play-pause");
+            break;
+        case 163:
+            if (strcmp(pattern, "01") == 0){
+                system("playerctl --player=spotify,youtube-music,cmus,%%any loop | grep Track && playerctl --player=spotify,youtube-music,cmus,%%any loop None || playerctl --player=spotify,youtube-music,cmus,%%any loop Track");
+            } else {
+                for(int i = 0; i < len; i++) {
+                    system("playerctl --player=spotify,youtube-music,cmus,%%any next");
+                }
+            }
+            break;
+        case 165:
+            if (strcmp(pattern, "01") == 0){
+                system("playerctl --player=spotify,youtube-music,cmus,%%any shuffle Toggle");
+            } else {
+                for(int i = 0; i < len; i++) {
+                    system("playerctl --player=spotify,youtube-music,cmus,%%any previous");
+                } 
+            }
+            break;
+        case 74:
+            if (strcmp(pattern,"0") == 0){
+                system("playerctl -p spotify volume 0.5 || playerctl -p youtube-music volume 0.05 || playerctl --player=cmus,%%any volume 0.5");
+            } else if (strcmp(pattern,"1") == 0) {
+                system("playerctl -p spotify volume 0.7 || playerctl -p youtube-music volume 0.2 || playerctl --player=cmus,%%any volume 0.7");
+            } else if (len == 2){
+                system("playerctl -p spotify volume 1 || playerctl -p youtube-music volume 0.51 || playerctl --player=cmus,%%any volume 1");
+            } else {
+                system("playerctl -p spotify volume 1 || playerctl -p youtube-music volume 1 || playerctl --player=cmus,%%any volume 1");
+            }
+            break;
+        }
+```
+Send key presses without using xdotool:  
+This example presses grave key while shift is held down for a tilde ~  
+The key needs to be defined first (with libevdev_enable_event_code(dev, EV_KEY, KEY_~~~, NULL);)
+Numlock should already be defined, so just search & copy that line
+```
+    libevdev_uinput_write_event (uidev, EV_KEY, KEY_LEFTSHIFT, 1);
+    libevdev_uinput_write_event (uidev, EV_SYN, SYN_REPORT, 0);
+    libevdev_uinput_write_event (uidev, EV_KEY, KEY_GRAVE, 1);
+    libevdev_uinput_write_event (uidev, EV_SYN, SYN_REPORT, 0);
+    libevdev_uinput_write_event (uidev, EV_KEY, KEY_GRAVE, 0);
+    libevdev_uinput_write_event (uidev, EV_SYN, SYN_REPORT, 0);
+    libevdev_uinput_write_event (uidev, EV_KEY, KEY_LEFTSHIFT, 0);
+    libevdev_uinput_write_event (uidev, EV_SYN, SYN_REPORT, 0);
+```
+Send left click to position (w/ xdotool): <br>
+\* Uses regex to parse output of xdotool getmouselocation, which is why it's so bulky *
+```
+FILE* fp;
+char mpos[50];
+regex_t regex;
+int reti;
+const char *mregex = "x:([0-9]+) y:([0-9]+)";
+size_t nmatch = 3;
+regmatch_t pmatch[3];
+
+
+// ^^ Place above the function ^^
+
+        case 65:
+            fp = popen("xdotool getmouselocation", "r");
+            fgets(mpos, sizeof(mpos)-1, fp);
+            reti = regcomp(&regex, mregex, REG_EXTENDED);
+            reti = regexec(&regex, mpos, nmatch, pmatch, 0);
+            pclose(fp);
+            system("xdotool mousemove 1900 1050 && xdotool click 1");
+            sprintf(pattern, "xdotool mousemove %.*s %.*s", (int)(pmatch[1].rm_eo - pmatch[1].rm_so), mpos + pmatch[1].rm_so, (int)(pmatch[2].rm_eo - pmatch[2].rm_so), mpos + pmatch[2].rm_so);
+            system(pattern);
+            regfree(&regex);
+            break;
+```
