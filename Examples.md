@@ -1,4 +1,5 @@
-My audio control setup:
+# Media controls
+My Music/Media Control setup (using playerctl)
 ```
     switch (keyc) {
         case 164:
@@ -53,10 +54,11 @@ My audio control setup:
             break;
         }
 ```
-Send key presses without using xdotool:  
+# Send keystrokes
+Sending keystrokes without the need for xdotool  
 This example presses grave key while shift is held down for a tilde ~  
-The key needs to be defined first (with libevdev_enable_event_code(dev, EV_KEY, KEY_~~~, NULL);)
-Numlock should already be defined, so just search & copy that line
+The key needs to be defined first (with libevdev_enable_event_code(dev, EV_KEY, KEY_~~~, NULL);)  
+Numlock is already defined so just copy [this line](https://github.com/pickpj/ev-morse/blob/e2ee44eb9b8bc1cb560d3d7e834089e9598938c8/evmorse.c#L136)
 ```
     libevdev_uinput_write_event (uidev, EV_KEY, KEY_LEFTSHIFT, 1);
     libevdev_uinput_write_event (uidev, EV_SYN, SYN_REPORT, 0);
@@ -67,7 +69,8 @@ Numlock should already be defined, so just search & copy that line
     libevdev_uinput_write_event (uidev, EV_KEY, KEY_LEFTSHIFT, 0);
     libevdev_uinput_write_event (uidev, EV_SYN, SYN_REPORT, 0);
 ```
-Send left click to position (w/ xdotool): <br>
+# Mouse click
+Send left click to position (w/ xdotool)  
 \* Uses regex to parse output of xdotool getmouselocation, which is why it's so bulky *
 ```
 FILE* fp;
