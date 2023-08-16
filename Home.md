@@ -80,3 +80,12 @@ if (strcmp(pattern, "00") == 0) {            // double short press
 }
 ```
 
+# Changing timings
+The expiration timing from no key press is defined in `timer.it_value.tv_sec` and `timer.it_value.tv_usec` <br>
+The interval value controls the interval on which the run_hold function is ran.<br>
+A key press would have a value of 1 after around 250ms. If we keep holding for around 300ms (30ms x 10; default interval is 10) the run_hold function is executed. <br>
+Referring back to the earlier example, holding for 550ms would fast forward and repeat every 300ms; whereas, any key presses released prior to 550ms would go to the next song (after the expiration timing; default 300ms). <br>
+
+### Diagram
+If my explanation of timings suck here is a picture that hopefully sucks less. <br>
+![key](https://user-images.githubusercontent.com/118209356/230539020-6f826b2f-e3b0-4eb2-877c-d4fb2ba25c7e.png)
