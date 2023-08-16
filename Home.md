@@ -8,6 +8,10 @@ sudo ./evmorse $(id -u) /dev/input/event0
 The first line compiles the code, then the second line runs the program on event##, using the uid from id -u. <br>
 Try typing! Once you see the output you can get a better understanding of when commands execute.
 
+<br>
+
+---
+
 # Changing bindings
 &emsp; *IMPORTANT!* &emsp; <br>Keycodes differ between X11 and /dev &ensp; (Ex. For me numpad minus is 82 in xev, but 74 in evtest)<br>
 
@@ -79,6 +83,10 @@ if (strcmp(pattern, "00") == 0) {            // double short press
     system("");
 }
 ```
+
+<br>
+
+---
 
 # Changing timings
 The expiration timing from no key press is defined in `timer.it_value.tv_sec` and `timer.it_value.tv_usec` <br>
