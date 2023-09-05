@@ -81,7 +81,7 @@ if (strcmp(pattern, "00") == 0) {            // double short press
     system("");
 } else if (strcmp(pattern, "1") == 0) {      // one long press
     system("");
-} else if (!strcmp(pattern, "01") {          // Alternative way of writing strcmp (short, long)/ ! == not
+} else if (!strcmp(pattern, "01")) {          // Alternative way of writing strcmp (short, long)/ ! == not
 
 }
 ```
