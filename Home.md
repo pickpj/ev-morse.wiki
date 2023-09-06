@@ -3,9 +3,10 @@ The number following event varies, check which device you would like to use with
  `sudo evtest`
 ```
 gcc $(pkg-config --libs --cflags libevdev) -o evmorse evmorse.c
-sudo ./evmorse $(id -u) /dev/input/event0
+sudo -E ./evmorse $(id -u) /dev/input/event0
 ```
-The first line compiles the code, then the second line runs the program on event##, using the uid from id -u. <br>
+The first line compiles the code including relevant libraries. 
+Then the second line runs the program on event##, using the uid from id -u. Additionally the -E option preserves the environment. <br>
 Try typing! Once you see the output you can get a better understanding of when commands execute.
 
 <br>
