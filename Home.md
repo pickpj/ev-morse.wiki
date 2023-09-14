@@ -96,7 +96,8 @@ The expiration timing from no key press is defined in `timer.it_value.tv_sec` an
 The `interval` value controls the interval on which the run_hold function is ran. <br>
 A key press would have a value of 1 after around 250ms. If we keep holding for around 300ms (30ms x 10; default interval is 10) the run_hold function is executed.  
 
-`} else if (hold % interval == (interval - 1)) {` The formula in this line can be altered to delay the first trigger of run_hold by subtracting from `hold` like so: `} else if ((hold-5) % interval == (interval - 1)) {`
+`} else if (hold % interval == (interval - 1)) {` The formula in this line can be altered to delay the first trigger of run_hold by subtracting from `hold` like so:  
+`} else if ((hold-5) % interval == (interval - 1)) {`
 
 Referring back to the earlier example, holding for 550ms would fast forward and repeat every 300ms; whereas, any key presses released prior to 550ms would go to the next song (after the expiration timing; default 300ms). <br>
 
