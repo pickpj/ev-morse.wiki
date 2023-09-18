@@ -67,7 +67,7 @@ static void run_pattern() {
     }
 }
 ```
-`keyc` is the variable holding the key code value, to find the keycode use `sudo evtest`.  
+`keyc` is the variable holding the key code value.  
 `system()` allows us to run commands as if they were run from the terminal.  
 It is ran under the dbus of the UID returned by (id -u).  
 In the above example a short key press of the key with code 163 would result in "playerctl next" executing &emsp;(next song).   
