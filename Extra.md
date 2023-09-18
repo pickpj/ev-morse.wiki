@@ -14,3 +14,4 @@
 4. Depending on what you are doing, it may help to append an & at the end of the `system()` command. &emsp; [more info](https://stackoverflow.com/questions/6962156/is-there-a-way-to-not-wait-for-a-system-command-to-finish-in-c) However, this may introduce race conditions, with commands competing over the same resources at the same time.
 5. More on interactions with [fn key](https://askubuntu.com/questions/270416/how-do-fn-keys-work)
 6. Still works when you switch tty's, probably a con, depending on your use case.
+7. For devices that disconnect and reconnect, thereby changing the event#. A symlink can be created to automatically map to the newly created event [Instructions](https://unix.stackexchange.com/questions/704759/finding-the-dev-input-event-path-of-a-device-from-its-name)
