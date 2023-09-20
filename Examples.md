@@ -97,5 +97,5 @@ regmatch_t pmatch[3];
             break;
 ```
 # More Examples
-Can be found in the [Examples Branch](../../tree/Examples)
+Can be found in the [Examples Branch](../../tree/Examples)  
 These are full examples with more aspects altered.
