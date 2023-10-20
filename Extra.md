@@ -15,3 +15,23 @@
 5. More on interactions with [fn key](https://askubuntu.com/questions/270416/how-do-fn-keys-work)
 6. Still works when you switch tty's, probably a con, depending on your use case.
 7. For devices that disconnect and reconnect, thereby changing the event#. A symlink can be created to automatically map to the newly created event [Instructions](https://unix.stackexchange.com/questions/704759/finding-the-dev-input-event-path-of-a-device-from-its-name) (I use this for wireless headphones). Upon reconnecting the device file needs to be reopened (AKA, run program again), or in the Examples branch there is a more complicated example that allows for reconnecting. 
+
+
+# Disabling Keys
+Key: DS = Device Specific, G = Global (Not DS)  
+## X11
+- G [Xmodmap](https://wiki.archlinux.org/title/Xmodmap)
+  - Check keycode with xev, then set keycodes to NoSymbol in a .Xmodmap file
+- G [AHK_X11](https://github.com/phil294/AHK_X11)
+  - *Key::Return
+- G [Xbindkeys](https://wiki.archlinux.org/title/Xbindkeys)
+  - Have not tried.
+- DS [xkb](https://superuser.com/questions/760602/how-to-remap-keys-under-linux-for-a-specific-keyboard-only/869064#869064)
+  - My attempts were unsuccessful, but this method should provide a device specific remap using xkbcomp.
+  
+## Kernel/global
+- DS udev HWDB (Hardware Database) File
+  - Extra #2 Above
+- DS [keyd](https://github.com/rvaiya/keyd)
+  - https://superuser.com/a/1789516
+  - Have not tried yet. Might break things?
