@@ -32,5 +32,5 @@ Key: DS = Device Specific, G = Global (Not DS)
 ## Kernel/global
 - DS udev HWDB (Hardware Database) File
   - Extra #2 Above
-- DS [keyd](https://superuser.com/a/1789516)
+- DS [keyd](https://superuser.com/a/1789516) ❌
   - Grabs /dev/input other applications (evtest, evmorse) cant read, incompatible.
