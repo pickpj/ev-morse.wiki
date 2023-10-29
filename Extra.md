@@ -1,6 +1,6 @@
 # Quirks / Extra
 1. The low level manner in which the keyboard is capture means that functions work when a key is disabled with xmodmap
-2. If .Xmodmap isn't enough for disabling a key (some keys are still picked up by browsers; eg. F7) [this wiki](https://wiki.archlinux.org/title/Map_scancodes_to_keycodes) covers how to remap it to an unused key, maybe f13-f24.
+2. If .Xmodmap isn't enough for disabling a key (some keys are still picked up by browsers; eg. F7) [this wiki](https://wiki.archlinux.org/title/Map_scancodes_to_keycodes) covers how to remap it to an unused key, f13-f24 & MACRO1-MACRO30 are good options (42 keys).
 3. Can be used with more than just the keyboard, can interact with anything that outputs to events (may need to modify some code) 
     - Ex. In evtest the laptop lid switch outputs show up  as  
     ```
