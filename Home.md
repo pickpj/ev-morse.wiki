@@ -86,7 +86,7 @@ if (strcmp(pattern, "00") == 0) {            // double short press
 
 }
 ```
-[It is up to you, on how to disable keys](/Extra#disabling-keys)  
+[It is up to you, on how to disable keys](../wiki/Extra#disabling-keys)  
 
 <br>
 
