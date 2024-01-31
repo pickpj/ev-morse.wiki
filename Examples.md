@@ -1,5 +1,43 @@
+# Adjusting brightness w/ 1 key
+Assumes you have  
+* evdev_write function ("Send keystrokes" example below)
+* Declared KEY_BRIGHTNESSDOWN and KEY_BRIGHTNESSUP  
+
+Key 665 (when numlock is off) can:
+* Holding lowers brightness  
+* Tap and hold Raises brightness  
+
+run_hold vv
+```
+        case 665:
+            if (!nlstate) {
+                if (!strcmp(pattern, "1")){
+                    evdev_write(KEY_BRIGHTNESSDOWN);
+                } else if (len > 1) {
+                    evdev_write(KEY_BRIGHTNESSUP);
+                }
+            }
+            break;
+```  
+
+
 # Media controls
-My Music/Media Control setup (using playerctl)
+My Music/Media Control setup (using playerctl)  
+
+keys 163/165 can:  
+* fastfwd/rewind on hold.
+* next/prev song
+* toggle shuffle/loop with 01  
+
+key 164 can:  
+* play-pause  
+* hold alternates between play/pause  
+
+key 74:  
+* adjust audio levels of media player  
+* 0 for low, 1 for med, len(2) for high, else max   
+
+run_hold vv
 ```
     switch (keyc) {
         case 164:
@@ -15,17 +53,20 @@ My Music/Media Control setup (using playerctl)
             memset(pattern, 0, sizeof(pattern));
             break;
     }
-// . ^^ run_hold ^^
-// .   
-// . vv run_pattern vv
+```
+run_hold ^^   
+  
+run_pattern vv  
+```
         
-        switch (keyc) {
-                case 164:
+    switch (keyc) {
+        case 164:
             system("playerctl --player=spotify,youtube-music,cmus,%%any play-pause");
             break;
         case 163:
             if (strcmp(pattern, "01") == 0){
-                system("playerctl --player=spotify,youtube-music,cmus,%%any loop | grep Track && playerctl --player=spotify,youtube-music,cmus,%%any loop None || playerctl --player=spotify,youtube-music,cmus,%%any loop Track");
+                system("playerctl --player=spotify,youtube-music,cmus,%%any loop | grep Track && playerctl \
+                --player=spotify,youtube-music,cmus,%%any loop None || playerctl --player=spotify,youtube-music,cmus,%%any loop Track");
             } else {
                 for(int i = 0; i < len; i++) {
                     system("playerctl --player=spotify,youtube-music,cmus,%%any next");
@@ -54,11 +95,23 @@ My Music/Media Control setup (using playerctl)
             break;
         }
 ```
+
 # Send keystrokes
-Sending keystrokes without the need for xdotool  
-This example presses grave key while shift is held down for a tilde ~  
+Sending keystrokes without the need for xdotool.  
 The key needs to be defined first (with libevdev_enable_event_code(dev, EV_KEY, KEY_~~~, NULL);)  
 Numlock is already defined so just copy [this line](https://github.com/pickpj/ev-morse/blob/e2ee44eb9b8bc1cb560d3d7e834089e9598938c8/evmorse.c#L136)
+```
+static void evdev_write(int keyp) {
+    libevdev_uinput_write_event (uidev, EV_KEY, keyp, 1);
+    libevdev_uinput_write_event (uidev, EV_SYN, SYN_REPORT, 0);
+    libevdev_uinput_write_event (uidev, EV_KEY, keyp, 0);
+    libevdev_uinput_write_event (uidev, EV_SYN, SYN_REPORT, 0);
+}
+```
+With the above function, sending a (volume up) keystroke can be done with `evdev_write(EV_VOLUMEUP);`  
+
+Adding a Modifier to the key press would look like the following  
+This example presses the grave key while the shift is held down for a tilde ~  
 ```
     libevdev_uinput_write_event (uidev, EV_KEY, KEY_LEFTSHIFT, 1);
     libevdev_uinput_write_event (uidev, EV_SYN, SYN_REPORT, 0);
@@ -96,6 +149,6 @@ regmatch_t pmatch[3];
             regfree(&regex);
             break;
 ```
-# More Examples
+# More examples
 Can be found in the [Examples Branch](../tree/Examples)  
 These are full examples with more aspects altered.
