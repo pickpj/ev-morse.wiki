@@ -1,13 +1,19 @@
-# Usage
-The number following event varies, check which device you would like to use with: <br>
- `sudo evtest`
+# Usage  
+1. Check which device you would like to use with `sudo evtest`  
+
+2. The first line compiles the code including relevant libraries.  
+Then the second line runs the program on event##. Additionally the -E option preserves the environment.* <br>
 ```
 gcc $(pkg-config --libs --cflags libevdev) -o evmorse evmorse.c
 sudo -E ./evmorse $(id -u) /dev/input/event0
 ```
-The first line compiles the code including relevant libraries.  
-Then the second line runs the program on event##, using the uid from id -u. Additionally the -E option preserves the environment. <br>
-Try typing! Once you see the output you can get a better understanding of when commands execute.
+
+
+3. Try typing! Once you see the output you can get a better understanding of when commands execute.
+
+*<sub><sup>$(id -u) passes through the user id to the program.  
+This is necessary for lowering the permissions from sudo to match the user which is helpful when running commands such as playerctl.  
+Once setuid is used to change from root to the uid it is impossible to escalate back to root privilege. [Setuid documentation](https://www.man7.org/linux/man-pages/man2/setuid.2.html)</sup></sub>
 
 <br>
 
@@ -69,10 +75,13 @@ static void run_pattern() {
 ```
 `keyc` is the variable holding the key code value.  
 `system()` allows us to run commands as if they were run from the terminal.  
-It is ran under the dbus of the UID returned by (id -u).  
-In the above example a short key press of the key with code 163 would result in "playerctl next" executing &emsp;(next song).   
-However, when holding the key, "playerctl position 5+" in the run_hold function would execute instead &emsp;(fast forward).  
-Additionally, (after fast forwarding) because we used `memset` the pattern variable is empty and fails the `if(len >=1)` check. Preventing the run_pattern function from executing any commands.   
+Commands are ran as the UID returned by $(id -u).  
+The above example enables:  
+Key 163 -  
+- Key press results in "playerctl next" executing &emsp;(next song)  
+- Holding the key results in "playerctl position 5+" (in run_hold) executing.
+  - This is then repeated allowing for a fast forward action  
+  - The command is followed by a `memset` which prevents the pattern from running afterwards. (No next song after release)  
 
 Another important operator is `strcmp()`. <br>
 This allows us to compare the pattern with a str to separate by the morse pattern. Ex:
@@ -86,7 +95,9 @@ if (strcmp(pattern, "00") == 0) {            // double short press
 
 }
 ```
-[It is up to you, on how to disable keys](../wiki/Extra#disabling-keys)  
+## Disabling Keys
+There are various methods, each with their own merits / drawbacks.  
+[Disabling Keys](../wiki/Extra#disabling-keys)  
 
 <br>
 
