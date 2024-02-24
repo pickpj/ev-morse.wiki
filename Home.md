@@ -20,7 +20,7 @@ Once setuid is used to change from root to the uid it is impossible to escalate 
 ---
 
 # Changing bindings
-&emsp; *IMPORTANT!* &emsp; <br>Keycodes differ between X11 and /dev &ensp; (Ex. For me numpad minus is 82 in xev, but 74 in evtest)<br>
+&emsp; *IMPORTANT!* &emsp; <br>Keycodes are 8 higher in X11 than in the kernel &ensp; (Ex. Numpad minus is 82 in xev, but 74 in evtest/evmorse)<br>
 
 
 Variables [nlstate, shiftstate, ctrlstate, altstate] can be used to have different behavior when modifiers are pressed or the numlock is on/off.
