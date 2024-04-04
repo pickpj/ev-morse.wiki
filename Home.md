@@ -5,6 +5,8 @@
 Then the second line runs the program on event##. Additionally the -E option preserves the environment.* <br>
 ```
 gcc $(pkg-config --libs --cflags libevdev) -o evmorse evmorse.c
+```
+```
 sudo -E ./evmorse $(id -u) /dev/input/event0
 ```
 
