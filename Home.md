@@ -99,7 +99,7 @@ if (strcmp(pattern, "00") == 0) {            // double short press
 ```
 ## Disabling Keys
 There are various methods, each with their own merits / drawbacks.  
-[Disabling Keys](../Wiki/Extra#disabling-keys)  
+[Disabling Keys](../wiki/Extra#disabling-keys)  
 
 <br>
 
