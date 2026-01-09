@@ -1,6 +1,6 @@
 # Quirks / Extra
 1. The low level manner in which the keyboard is capture means that functions work when a key is disabled with xmodmap
-2. If .Xmodmap isn't enough for disabling a key (some keys are still picked up by browsers; eg. F7) [this wiki](https://wiki.archlinux.org/title/Map_scancodes_to_keycodes) covers how to remap it to an unused key, f13-f24 & MACRO1-MACRO30 are good options (42 keys). Evtest is better for finding scancodes than showkeys.
+2. If .Xmodmap isn't enough for disabling a key (some keys are still picked up by browsers; eg. F7) [this wiki](https://wiki.archlinux.org/title/Udev#Hardware_database) covers how to remap it to an unused key, f13-f24 & MACRO1-MACRO30 are good options (42 keys). Evtest is better for finding scancodes than showkeys.
 3. Can be used with more than just the keyboard, can interact with anything that outputs to events (may need to modify some code) 
     - Ex. In evtest the laptop lid switch outputs show up  as  
     ```
@@ -30,8 +30,8 @@ Key: DS = Device Specific, G = Global (Not DS)
 - DS [xkb](https://superuser.com/questions/760602/how-to-remap-keys-under-linux-for-a-specific-keyboard-only/869064#869064)
   - My attempts were unsuccessful, but this method should provide a device specific remap using xkbcomp.
   
-## Kernel/global
+## Kernel/universal
 - DS udev HWDB (Hardware Database) File
-  - Extra #2 Above
+  - Extra #2 Above (What I use)
 - DS [keyd](https://superuser.com/a/1789516) ❌
   - Grabs /dev/input other applications (evtest, evmorse) cant read, incompatible.
